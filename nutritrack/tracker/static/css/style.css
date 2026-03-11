@@ -1,0 +1,345 @@
+/* GLOBAL */
+
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f4f6fb;
+}
+
+
+/* LOGIN PAGE */
+
+.login-body{
+    background-image: url("../images/bg.jpg");
+    background-size: cover;
+    background-position: center;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+
+.login-container{
+    width:320px;
+    padding:30px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius:10px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.15);
+    text-align:center;
+}
+
+.login-container input{
+    width:90%;
+    padding:10px;
+    margin:10px 0;
+    border-radius:5px;
+    border:1px solid #ccc;
+}
+
+.login-container button{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    border:none;
+    background:#f27739;
+    color:white;
+    font-size:16px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.login-container button:hover{
+    background:#e7815f;
+}
+
+
+/* NAVBAR */
+/*Dashboard*/
+.navbar{
+    width:100%;
+    background:#1f2937;
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:10px 40px;
+    box-sizing:border-box;
+}
+
+.user-info{
+    display:flex;
+    gap:15px;
+    align-items:center;
+}
+
+.logout-btn{
+    background:#e74c3c;
+    color:white;
+    border:none;
+    padding:8px 15px;
+    border-radius:6px;
+    text-decoration:none;
+}
+
+.logout-btn:hover{
+    background:#c0392b;
+}
+
+/* DASHBOARD BODY */
+
+.dashboard-body{
+    margin:0;
+    padding:0;
+}
+
+/* CALENDAR */
+
+.calendar-box{
+    margin-top:20px;
+    text-align:center;
+}
+
+.calendar-box input{
+    padding:8px;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+
+.calendar-box button{
+    padding:8px 14px;
+    background:#2193b0;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.calendar-box button:hover{
+    background:#176d83;
+}
+
+/* DASHBOARD GRID */
+
+.dashboard-grid{
+    display:grid;
+    grid-template-columns:320px 480px;
+    gap:40px;
+    justify-content:center;
+    margin-top:30px;
+}
+
+/* PROFILE CARD */
+
+.profile-card{
+    display:flex;
+    gap:20px;
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+    align-items:center;
+}
+
+.avatar{
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    background:#2193b0;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:26px;
+    font-weight:bold;
+}
+
+.profile-right p{
+    margin:3px 0;
+    color:#555;
+}
+
+/* CALORIE CARD */
+
+.dashboard-card{
+    background:white;
+    padding:35px;
+    border-radius:15px;
+    box-shadow:0 6px 15px rgba(0,0,0,0.15);
+    text-align:center;
+}
+
+/* CIRCULAR PROGRESS */
+
+.progress-circle{
+    display:flex;
+    justify-content:center;
+    margin:25px 0;
+}
+
+.circle{
+    width:200px;
+    height:200px;
+    border-radius:50%;
+    background:conic-gradient(
+        #2a9d8f calc(var(--percent) * 1%),
+        #e6e6e6 0%
+    );
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.inner-circle{
+    width:150px;
+    height:150px;
+    background:white;
+    border-radius:50%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+}
+
+.inner-circle h3{
+    margin:0;
+    font-size:24px;
+}
+
+.inner-circle p{
+    margin:0;
+    color:#666;
+}
+
+/* MACROS */
+
+.macros{
+    margin-top:25px;
+    display:flex;
+    justify-content:space-between;
+}
+
+.macro{
+    background:#f9fafb;
+    padding:15px;
+    border-radius:10px;
+    width:110px;
+}
+
+.macro h4{
+    margin:0;
+    font-size:20px;
+}
+
+.macro p{
+    margin-top:5px;
+    font-size:14px;
+    color:#555;
+}
+
+/* MEAL SUMMARY */
+
+.section-title{
+    margin-top:40px;
+    text-align:center;
+}
+
+.meal-summary{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    margin-top:20px;
+}
+
+.meal-card{
+    background:white;
+    padding:20px;
+    width:120px;
+    border-radius:10px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.1);
+    text-align:center;
+}
+
+.meal-card h4{
+    margin:0;
+}
+
+.meal-card p{
+    margin-top:5px;
+    color:#666;
+}
+
+/* MEAL BUTTONS */
+
+.meal-buttons{
+    margin-top:30px;
+    text-align:center;
+}
+
+.meal-buttons button{
+    padding:12px 20px;
+    margin:10px;
+    border:none;
+    background:#2193b0;
+    color:white;
+    border-radius:6px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.meal-buttons button:hover{
+    background:#176d83;
+}
+
+/* ADD MEAL PAGE */
+
+.meal-body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.meal-container{
+    background:white;
+    padding:35px;
+    border-radius:12px;
+    width:350px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.15);
+    text-align:center;
+}
+
+.meal-container input{
+    width:90%;
+    padding:10px;
+    margin:10px 0;
+    border-radius:6px;
+    border:1px solid #ccc;
+    font-size:14px;
+}
+
+.meal-container button{
+    width:100%;
+    padding:12px;
+    background:#2193b0;
+    border:none;
+    border-radius:6px;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.meal-container button:hover{
+    background:#176d83;
+}
+
+
+/* BACK BUTTON */
+
+.back-btn{
+    background:#555;
+}
+
+.back-btn:hover{
+    background:#333;
+}

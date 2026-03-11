@@ -1,0 +1,140 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Daily Nutrition Dashboard</title>
+
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body class="dashboard-body">
+
+<!-- Navbar -->
+<div class="navbar">
+    <h3>Nutritrack</h3>
+
+    <div class="user-info">
+        <span>Welcome, {{ user.username }}</span>
+        <a href="/logout/" class="logout-btn">Logout</a>
+    </div>
+</div>
+
+<!-- Calendar -->
+<div class="calendar-box">
+<form method="GET">
+<h3>Nutrition Summary for {{ selected_date }}</h3>
+<input type="date" name="date" value="{{ selected_date }}">
+<button type="submit">View</button>
+</form>
+</div>
+
+
+<!-- DASHBOARD GRID -->
+<div class="dashboard-grid">
+
+    <!-- LEFT SIDE : PROFILE -->
+    <div class="profile-card">
+
+        <div class="profile-left">
+            <div class="avatar">M</div>
+        </div>
+
+        <div class="profile-right">
+            <h3>{{ request.user.username }}</h3>
+            <p>Age: {{ profile.age }}</p>
+            <p>Weight: {{ profile.weight }} kg</p>
+            <p>Height: {{ profile.height }} cm</p>
+            <p>Goal: {{ goal }} kcal/day</p>
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT SIDE : CALORIES -->
+    <div class="dashboard-card">
+
+        <h2>Predicted Calories</h2>
+
+        <div class="progress-circle">
+            <div class="circle" style="--percent: {{ percent }}">
+
+               <div class="inner-circle">
+
+                    {% if predicted_calories == 0 %}
+                        <p>No meals logged today</p>
+                    {% else %}
+                        <h3>{{ predicted_calories|floatformat:2 }} kcal</h3>
+                        <p>of {{ goal }} kcal</p>
+                    {% endif %}
+
+                    </div>
+
+            </div>
+        </div>
+
+        <div class="macros">
+
+            <div class="macro">
+                <h4>{{ protein }}</h4>
+                <p>Protein (g)</p>
+            </div>
+
+            <div class="macro">
+                <h4>{{ carbs }}</h4>
+                <p>Carbs (g)</p>
+            </div>
+
+            <div class="macro">
+                <h4>{{ fat }}</h4>
+                <p>Fat (g)</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Meal Summary -->
+<h2 class="section-title">Today's Meals</h2>
+
+<div class="meal-summary">
+
+<div class="meal-card">
+<h4>Breakfast</h4>
+<p>{{ breakfast_count }} items</p>
+</div>
+
+<div class="meal-card">
+<h4>Lunch</h4>
+<p>{{ lunch_count }} items</p>
+</div>
+
+<div class="meal-card">
+<h4>Snacks</h4>
+<p>{{ snack_count }} items</p>
+</div>
+
+<div class="meal-card">
+<h4>Dinner</h4>
+<p>{{ dinner_count }} items</p>
+</div>
+
+</div>
+
+
+<!-- Log Meals -->
+<div class="meal-buttons">
+<h2>Log your meals</h2>
+
+<a href="{% url 'add_meal' %}?meal=breakfast"><button>Breakfast</button></a>
+<a href="{% url 'add_meal' %}?meal=lunch"><button>Lunch</button></a>
+<a href="{% url 'add_meal' %}?meal=snack"><button>Snacks</button></a>
+<a href="{% url 'add_meal' %}?meal=dinner"><button>Dinner</button></a>
+
+</div>
+
+</body>
+</html>
