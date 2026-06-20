@@ -3,138 +3,525 @@
 <html>
 
 <head>
-<title>Daily Nutrition Dashboard</title>
-
+<title>Nutritrack Dashboard</title>
 <link rel="stylesheet" href="{% static 'css/style.css' %}">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 </head>
 
-<body class="dashboard-body">
+<body class="bg-dark">
 
 <!-- Navbar -->
 <div class="navbar">
-    <h3>Nutritrack</h3>
-
+    <h2>Nutritrack</h2>
     <div class="user-info">
         <span>Welcome, {{ user.username }}</span>
+        <button onclick="toggleTheme()" class="btn">🌙 / ☀️</button>
         <a href="/logout/" class="logout-btn">Logout</a>
     </div>
 </div>
+<!-- SMART REMINDER -->
 
-<!-- Calendar -->
-<div class="calendar-box">
-<form method="GET">
-<h3>Nutrition Summary for {{ selected_date }}</h3>
-<input type="date" name="date" value="{{ selected_date }}">
-<button type="submit">View</button>
-</form>
+<div class="reminder-box">
+
+    {{ meal_reminder }}
+
 </div>
 
+<!-- Calendar -->
+<div class="calendar-header card">
 
-<!-- DASHBOARD GRID -->
+    <!-- LEFT: TITLE + DATE -->
+    <div class="calendar-left">
+        <h2>Dashboard</h2>
+        <p>{{ selected_date }}</p>
+    </div>
+
+    <!-- CENTER: CALENDAR -->
+    <div class="calendar-center">
+        <form method="GET">
+            <div class="date-wrapper">
+            <input type="text" id="datePicker" name="date" value="{{ selected_date }}">
+            <span class="calendar-icon">📅</span>
+    </div>
+        </form>
+    </div>
+
+    <!-- RIGHT: QUICK STATS -->
+    <div class="calendar-right">
+        <div>
+            <span class="label">Calories</span>
+            <strong>{{ total }}</strong>
+        </div>
+        <div>
+            <span class="label">Goal</span>
+            <strong>{{ goal }}</strong>
+        </div>
+    </div>
+
+</div>
+<!-- MAIN GRID -->
 <div class="dashboard-grid">
 
-    <!-- LEFT SIDE : PROFILE -->
-    <div class="profile-card">
-
-        <div class="profile-left">
-            <div class="avatar">M</div>
-        </div>
-
-        <div class="profile-right">
+    <!-- PROFILE -->
+    <div class="card profile-card">
+        <div class="avatar">M</div>
+        <div>
             <h3>{{ request.user.username }}</h3>
             <p>Age: {{ profile.age }}</p>
             <p>Weight: {{ profile.weight }} kg</p>
             <p>Height: {{ profile.height }} cm</p>
             <p>Goal: {{ goal }} kcal/day</p>
         </div>
-
     </div>
 
-
-    <!-- RIGHT SIDE : CALORIES -->
-    <div class="dashboard-card">
-
-        <h2>Predicted Calories</h2>
+    <!-- CALORIES -->
+    <div class="card">
+        <h3>Predicted Calories</h3>
 
         <div class="progress-circle">
             <div class="circle" style="--percent: {{ percent }}">
-
-               <div class="inner-circle">
-
+                <div class="inner-circle">
                     {% if predicted_calories == 0 %}
-                        <p>No meals logged today</p>
+                        <p>No meals</p>
                     {% else %}
-                        <h3>{{ predicted_calories|floatformat:2 }} kcal</h3>
-                        <p>of {{ goal }} kcal</p>
+                        <h2>{{ total|floatformat:0 }}</h2>
+                        <p>kcal / {{ goal }}</p>
                     {% endif %}
-
-                    </div>
-
+                </div>
             </div>
         </div>
 
+        <!-- MACROS -->
         <div class="macros">
-
-            <div class="macro">
-                <h4>{{ protein }}</h4>
-                <p>Protein (g)</p>
-            </div>
-
-            <div class="macro">
-                <h4>{{ carbs }}</h4>
-                <p>Carbs (g)</p>
-            </div>
-
-            <div class="macro">
-                <h4>{{ fat }}</h4>
-                <p>Fat (g)</p>
-            </div>
-
+            <div><h4>{{ protein }}</h4><span>Protein</span></div>
+            <div><h4>{{ carbs }}</h4><span>Carbs</span></div>
+            <div><h4>{{ fat }}</h4><span>Fat</span></div>
         </div>
-
     </div>
 
 </div>
 
+<!-- MEALS -->
+<div class="meals-section">
 
-<!-- Meal Summary -->
-<h2 class="section-title">Today's Meals</h2>
+    <div class="meals-header">
+        <h3>Today's meals</h3>
+    </div>
 
-<div class="meal-summary">
+    <div class="meals-grid">
 
-<div class="meal-card">
-<h4>Breakfast</h4>
-<p>{{ breakfast_count }} items</p>
+        <!-- BREAKFAST -->
+        <div class="meal-box">
+            <div class="meal-icon">🍳</div>
+            <h4>Breakfast</h4>
+
+            {% for meal in meals %}
+                {% if meal.meal_type == "breakfast" %}
+                    {% if forloop.counter <= 2 %}
+                        <p>{{ meal.food.name }} ({{ meal.quantity }}g)</p>
+                    {% endif %}
+                    <p data-meal="breakfast" style="display:none;">
+                        {{ meal.food.name }} ({{ meal.quantity }}g)
+                    </p>
+                {% endif %}
+            {% endfor %}
+
+            {% if breakfast_count == 0 %}
+                <p class="empty">Nothing logged yet</p>
+            {% endif %}
+
+            {% if breakfast_count > 2 %}
+                <p class="view-more" onclick="openMealModal('breakfast')">View more →</p>
+            {% endif %}
+
+            <a href="{% url 'add_meal' %}?meal=breakfast" class="add-btn">+ Add</a>
+
+            <h2 class="kcal">{{ breakfast_cal|default:0 }}</h2>
+            <span>kcal</span>
+        </div>
+
+   <!-- LUNCH -->
+<div class="meal-box">
+    <div class="meal-icon">🌞</div>
+    <h4>Lunch</h4>
+
+    <!-- FIRST 2 VISIBLE -->
+    {% for meal in lunch_meals|slice:":2" %}
+        <p>{{ meal.food.name }} ({{ meal.quantity }}g)</p>
+    {% empty %}
+        <p class="empty">Nothing logged yet</p>
+    {% endfor %}
+
+    <!-- HIDDEN FOR MODAL -->
+    <div style="display:none;">
+        {% for meal in lunch_meals %}
+            <p data-meal="lunch">
+                {{ meal.food.name }} ({{ meal.quantity }}g)
+            </p>
+        {% endfor %}
+    </div>
+
+    {% if lunch_count > 2 %}
+        <p class="view-more" onclick="openMealModal('lunch')">View more →</p>
+    {% endif %}
+
+    <a href="{% url 'add_meal' %}?meal=lunch" class="add-btn">+ Add</a>
+
+    <h2 class="kcal">{{ lunch_cal|default:0 }}</h2>
+    <span>kcal</span>
 </div>
 
-<div class="meal-card">
-<h4>Lunch</h4>
-<p>{{ lunch_count }} items</p>
+        <!-- SNACKS -->
+        <div class="meal-box">
+    <div class="meal-icon">🍎</div>
+    <h4>Snacks</h4>
+
+    {% for meal in snack_meals %}
+        {% if forloop.counter <= 2 %}
+            <p>{{ meal.food.name }} ({{ meal.quantity }}g)</p>
+        {% endif %}
+    {% endfor %}
+
+    {% if snack_count == 0 %}
+        <p class="empty">Nothing logged yet</p>
+    {% endif %}
+
+    {% if snack_count > 2 %}
+        <p class="view-more" onclick="openMealModal('snack')">View more →</p>
+    {% endif %}
+
+    <a href="{% url 'add_meal' %}?meal=snack" class="add-btn">+ Add</a>
+
+    <h2 class="kcal">{{ snack_cal|default:0 }}</h2>
+    <span>kcal</span>
 </div>
 
-<div class="meal-card">
-<h4>Snacks</h4>
-<p>{{ snack_count }} items</p>
+       <!-- DINNER -->
+<div class="meal-box">
+    <div class="meal-icon">🌙</div>
+    <h4>Dinner</h4>
+
+    <!-- Show first 2 -->
+    {% for meal in dinner_meals|slice:":2" %}
+        <p>{{ meal.food.name }} ({{ meal.quantity }}g)</p>
+    {% endfor %}
+
+    <!-- Hidden for modal -->
+    {% for meal in dinner_meals %}
+        <p data-meal="dinner" style="display:none;">
+            {{ meal.food.name }} ({{ meal.quantity }}g)
+        </p>
+    {% endfor %}
+
+    {% if dinner_count == 0 %}
+        <p class="empty">Nothing logged yet</p>
+    {% endif %}
+
+    {% if dinner_count > 2 %}
+        <p class="view-more" onclick="openMealModal('dinner')">View more →</p>
+    {% endif %}
+
+    <a href="{% url 'add_meal' %}?meal=dinner" class="add-btn">+ Add</a>
+
+    <h2 class="kcal">{{ dinner_cal|default:0 }}</h2>
+    <span>kcal</span>
+</div>
+</div>
+<!-- 🔥 NEW SECTION: CHART + AI -->
+<div class="dashboard-grid">
+
+    <!-- WEEKLY CHART -->
+    <div class="card">
+        <h3>Weekly Calories</h3>
+        <canvas id="calorieChart"></canvas>
+    </div>
+
+ <!-- AI INSIGHT -->
+<div class="diet-card">
+    <h3 class="diet-title">🥗 Diet Summary</h3>
+
+    <p class="diet-text">
+        Calories: <strong>{{ total|floatformat:0 }}</strong> / {{ goal }}
+    </p>
+
+    <p class="diet-text">
+        Date: {{ selected_date }}
+    </p>
+
+    {% if total > goal %}
+        <div class="diet-alert diet-danger">
+            ⚠️ You exceeded your goal by 
+            <strong>{{ extra_calories|floatformat:0 }}</strong> kcal
+        </div>
+
+    {% elif total < goal %}
+        <div class="diet-alert diet-warning">
+            ⚡ You still need 
+            <strong>{{ remaining_calories|floatformat:0 }}</strong> kcal
+        </div>
+
+    {% else %}
+        <div class="diet-alert diet-success">
+            ✅ Perfect! You hit your goal
+        </div>
+    {% endif %}
+
+    <!-- 💡 SMART TIP -->
+    <p class="diet-text" style="font-size:13px; opacity:0.8;">
+        {% if total > goal %}
+            💡 Try a short walk or reduce heavy meals next time.
+        {% elif total < goal %}
+            💡 Add protein-rich foods like eggs, paneer, or dal.
+        {% else %}
+            🔥 Great balance! Keep it up.
+        {% endif %}
+    </p>
+
+    <div class="diet-actions">
+        <button onclick="scrollToSuggestions()" type="button" class="diet-btn soft">
+            🍽 Suggest Meal
+        </button>
+
+        {% if total > goal %}
+            <a href="https://www.youtube.com/results?search_query=20+minute+home+workout"
+               target="_blank"
+               class="diet-btn exercise">
+               🏃 Exercise Now
+            </a>
+        {% else %}
+            <a href="{% url 'add_meal' %}" class="diet-btn primary">
+                + Add Meal
+            </a>
+            
+        {% endif %}
+    </div>
+</div>
 </div>
 
-<div class="meal-card">
-<h4>Dinner</h4>
-<p>{{ dinner_count }} items</p>
+<!-- 🍽️ MEAL SUGGESTIONS -->
+<div id="mealSuggestions" class="card" style="margin:20px;">
+    <h3 style="color:#10b981;">🍽 Smart Meal Suggestions</h3>
+
+    <div class="suggestion-grid">
+        {% for item in suggestions %}
+            <div class="suggestion-card">
+
+                <h4>{{ item.name }}</h4>
+
+                <p class="suggestion-cal">
+                    {% if item.cal %}
+                        {{ item.cal }} kcal
+                    {% else %}
+                        Smart suggestion
+                    {% endif %}
+                </p>
+
+                <!-- OPTIONAL ACTION -->
+                <a href="{% url 'add_meal' %}" class="suggestion-btn">
+                    + Add
+                </a>
+    
+
+            </div>
+        {% endfor %}
+    </div>
 </div>
 
+<!-- 📈 MACRO PROGRESS -->
+<div class="card" style="margin:20px;">
+    <h3>Macro Breakdown</h3>
+
+    <p>Protein {{ protein }}g</p>
+    <div class="bar">
+        <div class="macro-fill" data-value="{{ protein_percent }}"></div>
+    </div>
+
+    <p>Carbs {{ carbs }}g</p>
+    <div class="bar">
+        <div class="macro-fill" data-value="{{ carbs_percent }}"></div>
+    </div>
+
+    <p>Fat {{ fat }}g</p>
+    <div class="bar">
+        <div class="macro-fill" data-value="{{ fat_percent }}"></div>
+    </div>
 </div>
 
+<!-- 💧 WATER INTAKE -->
+<div class="water-card">
+    <h3 class="water-title">💧 Water Intake</h3>
 
-<!-- Log Meals -->
-<div class="meal-buttons">
-<h2>Log your meals</h2>
+    <p class="water-text">
+        <strong id="waterValue">{{ water_intake }}</strong> / 3000 ml
+    </p>
 
-<a href="{% url 'add_meal' %}?meal=breakfast"><button>Breakfast</button></a>
-<a href="{% url 'add_meal' %}?meal=lunch"><button>Lunch</button></a>
-<a href="{% url 'add_meal' %}?meal=snack"><button>Snacks</button></a>
-<a href="{% url 'add_meal' %}?meal=dinner"><button>Dinner</button></a>
+    <div class="water-bar">
+        <div class="water-fill" data-width="{{ water_percent }}"></div>
+    </div>
 
+    <div class="water-actions">
+        <button onclick="addWater(250)" class="water-btn">+250ml</button>
+        <button onclick="addWater(500)" class="water-btn">+500ml</button>
+    </div>
 </div>
 
+<!-- ADD MEALS -->
+<!-- <div class="meal-buttons">
+    <a href="{% url 'add_meal' %}?meal=breakfast" class="btn">+ Breakfast</a>
+    <a href="{% url 'add_meal' %}?meal=lunch" class="btn">+ Lunch</a>
+    <a href="{% url 'add_meal' %}?meal=snack" class="btn">+ Snacks</a>
+    <a href="{% url 'add_meal' %}?meal=dinner" class="btn">+ Dinner</a>
+</div> -->
+
+
+<!-- ✅ SAFE DATA PASSING -->
+{{ week_days|json_script:"week-days" }}
+{{ week_calories|json_script:"week-calories" }}
+{{ meals_json|json_script:"meals-data" }}
+
+<!-- 📊 CHART SCRIPT (FIXED) -->
+<script>
+const weekDays = JSON.parse(document.getElementById('week-days').textContent);
+const weekCalories = JSON.parse(document.getElementById('week-calories').textContent);
+
+const ctx = document.getElementById('calorieChart');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: weekDays,
+        datasets: [{
+            label: 'Calories',
+            data: weekCalories,
+        }]
+    },
+    options: {
+        scales: {
+            y: {
+                beginAtZero: true
+            }
+        }
+    }
+});
+
+document.querySelectorAll('.macro-fill').forEach(el => {
+    let value = el.getAttribute('data-value');
+
+    if (!value || isNaN(value)) {
+        value = 0;
+    }
+
+    el.style.width = value + "%";
+});
+
+
+flatpickr("#datePicker", {
+    dateFormat: "Y-m-d",
+    defaultDate: "{{ selected_date|date:'Y-m-d' }}",
+    onChange: function(selectedDates, dateStr) {
+        this.element.form.submit(); // auto submit on change
+    }
+});
+function toggleTheme() {
+    const body = document.body;
+
+    if (body.classList.contains("dark")) {
+        body.classList.remove("dark");
+        body.classList.add("light");
+        localStorage.setItem("theme", "light");
+    } else {
+        body.classList.remove("light");
+        body.classList.add("dark");
+        localStorage.setItem("theme", "dark");
+    }
+}
+
+// Scroll to suggestions section
+function scrollToSuggestions() {
+    const section = document.getElementById("mealSuggestions");
+
+    if (section) {
+        section.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    } else {
+        console.log("Meal Suggestions section not found");
+    }
+}
+// Water intake logic
+function addWater(amount) {
+    fetch(`/add-water/?amount=${amount}`)
+        .then(res => res.json())
+        .then(data => {
+            console.log("Water added:", data);
+            location.reload(); // refresh UI
+        })
+        .catch(err => console.error(err));
+}
+
+document.querySelectorAll('.water-fill').forEach(el => {
+    let value = el.getAttribute('data-width');
+
+    if (!value || isNaN(value)) value = 0;
+
+    el.style.width = Math.min(value, 100) + "%";
+});
+// Load saved theme
+window.onload = function() {
+    const saved = localStorage.getItem("theme") || "dark";
+    document.body.classList.add(saved);
+};
+
+function openMealModal(type) {
+
+    const modal = document.getElementById("mealModal");
+    const body = document.getElementById("modalBody");
+    const title = document.getElementById("modalTitle");
+
+    modal.style.display = "flex";
+    title.innerText = type.charAt(0).toUpperCase() + type.slice(1);
+
+    body.innerHTML = "";
+
+    const meals = JSON.parse(document.getElementById("meals-data").textContent);
+
+    console.log("All meals:", meals); // DEBUG
+
+    const filtered = meals.filter(m => m.meal_type === type);
+
+    console.log("Filtered:", filtered); // DEBUG
+
+    if (filtered.length === 0) {
+        body.innerHTML = "<p>No meals found</p>";
+        return;
+    }
+
+    filtered.forEach(m => {
+        body.innerHTML += `<p>${m.food__name} (${m.quantity}g)</p>`;
+    });
+}
+
+function closeMealModal() {
+    document.getElementById("mealModal").style.display = "none";
+}
+
+</script>
+
+<div id="mealModal" class="modal">
+    <div class="modal-content">
+
+        <span class="close" onclick="closeMealModal()">&times;</span>
+
+        <h3 id="modalTitle">Meals</h3>
+
+        <div id="modalBody">
+            <!-- content will come here -->
+        </div>
+
+    </div>
+</div>
 </body>
 </html>

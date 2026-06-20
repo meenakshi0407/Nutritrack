@@ -21,11 +21,14 @@ from tracker import views
 urlpatterns = [
     path('admin/', admin.site.urls),
 
-    # path('', views.register, name='home'),   # 👈 add this line
-    path("", views.user_login, name="login"),
+    # path("", views.user_login, name="login"),
+    path("", views.home, name="home"),
     path("login/", views.user_login, name="login"),
     path('register/', views.register, name='register'),
     path('dashboard/', views.dashboard, name='dashboard'),
     path('add_meal/', views.add_meal, name='add_meal'),
     path('logout/', views.user_logout, name='logout'),
+    path("add-water/", views.add_water, name="add_water"),
+    path("scan-food/", views.scan_food, name="scan_food"),
+    
 ]

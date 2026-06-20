@@ -4,7 +4,6 @@ from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, redirect
 
 
-
 class UserProfile(models.Model):
 
     user = models.OneToOneField(User, on_delete=models.CASCADE)
@@ -20,6 +19,15 @@ class UserProfile(models.Model):
     bmi = models.FloatField()
 
     calorie_goal = models.IntegerField()
+
+    diet_type = models.CharField(
+        max_length=10,
+        choices=[
+            ("veg", "Vegetarian"),
+            ("nonveg", "Non-Vegetarian")
+        ],
+        default="veg"
+    )
 
     def __str__(self):
         return self.user.username

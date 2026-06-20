@@ -1,0 +1,142 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>AI Food Scanner</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}">
+
+</head>
+
+<body class="meal-body">
+
+<div class="meal-container">
+
+<h2>Scan Food Using CNN</h2>
+
+<!-- Upload Form -->
+
+<form method="POST"
+      enctype="multipart/form-data">
+
+{% csrf_token %}
+
+<input type="hidden"
+       name="step"
+       value="predict">
+
+<input type="hidden"
+       name="meal_type"
+       value="{{ meal_type }}">
+
+<label>
+
+    Upload Food Image
+
+</label>
+
+<input type="file"
+       name="food_image"
+       accept="image/*"
+       required>
+
+<br><br>
+
+<button type="submit"
+        class="add-btn">
+
+    Predict Food
+
+</button>
+
+</form>
+
+<br>
+
+<!-- Prediction Result -->
+
+{% if predicted_food %}
+
+<hr>
+
+<h3>Prediction Result</h3>
+
+<p>
+
+<strong>Detected Food:</strong>
+
+{{ predicted_food }}
+
+</p>
+
+<p>
+
+<strong>Calories per 100g:</strong>
+
+{{ calories }}
+
+</p>
+
+<!-- Add Meal Form -->
+
+<form method="POST">
+
+{% csrf_token %}
+
+<input type="hidden"
+       name="step"
+       value="save">
+
+<input type="hidden"
+       name="meal_type"
+       value="{{ meal_type }}">
+
+<input type="hidden"
+       name="food_name"
+       value="{{ predicted_food }}">
+
+<label>
+
+    Quantity (grams)
+
+</label>
+
+<input type="number"
+       name="quantity"
+       min="1"
+       required>
+
+<br><br>
+
+<button type="submit"
+        class="add-btn">
+
+    Add To Meal
+
+</button>
+
+</form>
+
+{% endif %}
+
+<br>
+
+<a href="{% url 'add_meal' %}?meal={{ meal_type }}">
+
+<button class="back-btn">
+
+    Back
+
+</button>
+
+</a>
+
+</div>
+
+</body>
+
+</html>

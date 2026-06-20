@@ -1,0 +1,180 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriTrack AI</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+    <h1>AI-Powered Nutrition For A Healthier You</h1>
+
+    <p>
+        Track calories, monitor nutrition, scan food images,
+        receive intelligent meal recommendations, and build
+        healthier eating habits with NutriTrack AI.
+    </p>
+
+    <div class="hero-buttons">
+
+        <a href="{% url 'register' %}" class="btn-primary">
+            Start Your Journey
+        </a>
+
+        <a href="{% url 'login' %}" class="btn-secondary">
+            Login
+        </a>
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section class="features">
+
+<h2>Everything You Need For Smarter Nutrition</h2>
+
+<div class="feature-container">
+
+    <div class="feature-card">
+        <div class="icon">📸</div>
+        <h3>AI Food Scanner</h3>
+        <p>
+            Upload food images and instantly identify meals
+            using deep learning technology.
+        </p>
+    </div>
+
+    <div class="feature-card">
+        <div class="icon">🔥</div>
+        <h3>Calorie Tracking</h3>
+        <p>
+            Monitor daily calorie intake and stay aligned
+            with your fitness goals.
+        </p>
+    </div>
+
+    <div class="feature-card">
+        <div class="icon">🧠</div>
+        <h3>Smart Suggestions</h3>
+        <p>
+            Receive personalized meal recommendations based
+            on your nutrition history and preferences.
+        </p>
+    </div>
+
+    <div class="feature-card">
+        <div class="icon">💧</div>
+        <h3>Water Tracker</h3>
+        <p>
+            Stay hydrated by tracking your daily water
+            consumption and progress.
+        </p>
+    </div>
+
+    <div class="feature-card">
+        <div class="icon">📊</div>
+        <h3>Nutrition Analytics</h3>
+        <p>
+            Visualize calories, protein, carbs, fat, and
+            fiber through insightful charts.
+        </p>
+    </div>
+
+    <div class="feature-card">
+        <div class="icon">⏰</div>
+        <h3>Meal Reminders</h3>
+        <p>
+            Never miss breakfast, lunch, or dinner with
+            intelligent meal reminders.
+        </p>
+    </div>
+
+</div>
+
+</section>
+
+<!-- HOW IT WORKS -->
+
+<section class="benefits">
+
+<div class="benefit-box">
+
+    <h2>How NutriTrack AI Helps You</h2>
+
+    <p>
+        Whether your goal is weight loss, muscle gain,
+        healthy living, or maintaining balanced nutrition,
+        NutriTrack AI combines machine learning, food
+        recognition, calorie prediction, and intelligent
+        recommendations to guide your daily diet decisions.
+    </p>
+
+    <a href="{% url 'register' %}" class="btn-primary">
+        Create Free Account
+    </a>
+
+</div>
+
+</section>
+
+<!-- STATS SECTION -->
+
+<section class="features">
+
+<h2>Your Personal Health Companion</h2>
+
+<div class="feature-container">
+
+    <div class="feature-card">
+        <div class="icon">⚖️</div>
+        <h3>BMI Monitoring</h3>
+        <p>
+            Automatically calculate and monitor your BMI
+            to understand your health status.
+        </p>
+    </div>
+
+    <div class="feature-card">
+        <div class="icon">📅</div>
+        <h3>Weekly Reports</h3>
+        <p>
+            Analyze your nutrition journey through weekly
+            calorie and meal tracking reports.
+        </p>
+    </div>
+
+    <div class="feature-card">
+        <div class="icon">🤖</div>
+        <h3>ML Predictions</h3>
+        <p>
+            Estimate calorie intake using machine learning
+            models based on nutritional values.
+        </p>
+    </div>
+
+</div>
+
+</section>
+
+<footer>
+    <p>
+        © 2026 NutriTrack AI | Eat Better • Track Smarter • Live Healthier
+    </p>
+</footer>
+
+</body>
+</html>

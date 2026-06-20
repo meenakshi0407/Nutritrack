@@ -1,0 +1,11 @@
+<h2>{{ meal_type|title }} Meals</h2>
+
+{% for meal in meals %}
+    <div class="card" style="margin:10px;">
+        <strong>{{ meal.food.name }}</strong>
+        <p>{{ meal.quantity }}g</p>
+        <p>{{ meal.calories }} kcal</p>
+    </div>
+{% empty %}
+    <p>No meals found</p>
+{% endfor %}
